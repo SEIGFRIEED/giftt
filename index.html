@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operacion mensaje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
+  <div class="floating-stickers" aria-hidden="true">
+    <span class="sticker flower flower-a">✿</span>
+    <span class="sticker flower flower-b">✿</span>
+    <span class="sticker paw paw-a">🐾</span>
+    <span class="sticker heart heart-a">♡</span>
+    <span class="sticker cat cat-a">=^.^=</span>
+  </div>
+
+  <main class="shell">
+    <section class="panel hero">
+      <h1>Operacion mensaje</h1>
+      <button id="startMission" class="primary-button" type="button">Empezar</button>
+    </section>
+
+    <section class="mission hidden" id="missionBoard">
+      <section class="panel progress-panel">
+        <div>
+          <p class="label">PROGRESO DEL MIMITO</p>
+          <h2>Tu avance</h2>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="progressFill"></span>
+        </div>
+
+        <p class="progress-copy" id="progressCopy">0 de 3 modulos resueltos.</p>
+      </section>
+
+      <section class="modules">
+        <article class="panel module" data-module="pulse">
+          <p class="label">MODULO 01</p>
+          <h3>Tocar el corazon</h3>
+          <p class="module-status">Pendiente</p>
+          <p>
+            Tocarlo tres veces desbloquea pequenas pruebas de todo lo que mueves en mi.
+          </p>
+
+          <button id="pulseButton" class="core-button" type="button" aria-label="Tocar el corazon">♡</button>
+          <div class="output-list" id="pulseOutput" aria-live="polite"></div>
+        </article>
+
+        <article class="panel module" data-module="coordinates">
+          <p class="label">MODULO 02 / CUADRITOS</p>
+          <h3>Elegir una escenita</h3>
+          <p class="module-status">Pendiente</p>
+          <p>
+            Elige uno de estos cuadritos y mira como se pone mi mundo cuando apareces.
+          </p>
+
+          <div class="choice-grid" id="choiceGrid"></div>
+          <div class="signal-card" id="choiceResult">Elige un cuadrito para continuar.</div>
+        </article>
+
+        <article class="panel module" data-module="code">
+          <p class="label">MODULO 03</p>
+          <h3>Abrir la sorpresita</h3>
+          <p>Pista: escribe <strong>el apodo que más te digo</strong>.</p>
+          <p class="module-status">Pendiente</p>
+
+          <form id="codeForm" class="code-form">
+            <input
+              id="codeInput"
+              type="text"
+              maxlength="20"
+              autocomplete="off"
+              placeholder="Escribe la clave"
+            >
+            <button type="submit" class="secondary-button">Desbloquear</button>
+          </form>
+
+          <p class="code-hint" id="codeHint">Falta encontrar la palabra correcta.</p>
+        </article>
+      </section>
+
+      <section class="panel final-panel locked" id="finalPanel">
+        <p class="label">SORPRESA FINAL</p>
+        <h2>Un ramo guardado para <span data-bind="recipient"></span></h2>
+        <p id="finalIntro">Completa los cuadritos para abrir la parte final.</p>
+        <button id="openFinale" class="primary-button" type="button" disabled>Abrir el ramo</button>
+      </section>
+    </section>
+  </main>
+
+  <div class="overlay hidden" id="finalOverlay">
+    <div class="overlay-card">
+      <button id="closeOverlay" class="close-overlay" type="button" aria-label="Cerrar">&times;</button>
+      <p class="label">SOLO PARA TI</p>
+      <h2>Para <span data-bind="recipient"></span>, mi <span data-bind="nickname"></span></h2>
+
+      <div class="bouquet-stage" aria-hidden="true">
+        <div class="bouquet">
+          <span class="sparkle sparkle-a"></span>
+          <span class="sparkle sparkle-b"></span>
+          <span class="sparkle sparkle-c"></span>
+
+          <div class="stem stem-left-far"></div>
+          <div class="stem stem-left"></div>
+          <div class="stem stem-mid-left"></div>
+          <div class="stem stem-front"></div>
+          <div class="stem stem-center"></div>
+          <div class="stem stem-mid-right"></div>
+          <div class="stem stem-right"></div>
+
+          <div class="flower-head carnation carnation-left"></div>
+          <div class="flower-head rose rose-left"></div>
+          <div class="flower-head carnation carnation-top"></div>
+          <div class="flower-head rose rose-center"></div>
+          <div class="flower-head carnation carnation-front"></div>
+          <div class="flower-head rose rose-right"></div>
+          <div class="flower-head carnation carnation-right"></div>
+
+          <div class="bouquet-liner bouquet-liner-left"></div>
+          <div class="bouquet-liner bouquet-liner-right"></div>
+          <div class="bouquet-wrap bouquet-wrap-left"></div>
+          <div class="bouquet-wrap bouquet-wrap-right"></div>
+          <div class="bouquet-band"></div>
+        </div>
+      </div>
+
+      <div class="final-lines" id="finalLines"></div>
+
+      <div class="seal">
+        <span>Con rosas y claveles</span>
+        <strong>Hecho con todo mi amor</strong>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
